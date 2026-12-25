@@ -51,6 +51,7 @@ form.onsubmit = event=>{
   form.hidden = true
   ride.hidden = stars.hidden = false
   again.hidden = finish.hidden = true
+  byId('signature').hidden = true
   count = 0
   stars.replaceChildren()
   stops.forEach(([heading,...options],i)=>{
@@ -73,6 +74,7 @@ form.onsubmit = event=>{
 finish.onclick = ()=>{
   finish.hidden = true
   again.hidden = false
+  byId('signature').hidden = false
   show('Home','Merry Christmas'+nameSuffix+'!',pick('home',endings))
 }
 again.onclick = ()=>{
