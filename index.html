@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#021e49">
+<title>The Christmas Express</title>
+<meta property="og:title" content="The Christmas Express">
+<meta property="og:description" content="A seat on the night train and three Christmas wishes just for you.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://joeljokyu.github.io/christmas-express/preview.jpg">
+<link rel="icon" href="star.svg">
+<link rel="stylesheet" href="night.css">
+<script defer src="journey.js"></script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<div id="snow" aria-hidden="true"></div>
+<main>
+<form id="boarding" autocomplete="off">
+<div class="kicker"><span>The</span></div>
+<h1>Christmas Express</h1>
+<p>Three stars. Three wishes. One for each stop.</p>
+<div class="ticket">
+<input id="passenger" placeholder="Your name or nickname (optional)" aria-label="Your name or nickname (optional)" maxlength="24" dir="auto">
+<button class="red">All aboard <span aria-hidden="true">→</span></button>
+</div>
+</form>
+<section id="ride" hidden>
+<div class="kicker" id="stop"></div>
+<div id="words" aria-live="polite" aria-atomic="true">
+<h2 id="title" tabindex="-1"></h2>
+<p id="wish"></p>
+</div>
+<div id="stars" role="group" aria-label="Choose a star"></div>
+<button class="red" id="finish" hidden>One last stop <span aria-hidden="true">→</span></button>
+<button id="again" hidden>↻ &nbsp; Ride again</button>
+</section>
+</main>
+<button id="pause" aria-label="Pause snow" hidden>Ⅱ</button>
+</body>
+</html>

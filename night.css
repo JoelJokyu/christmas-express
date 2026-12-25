@@ -1,0 +1,58 @@
+@font-face{font-family:Script;src:url(great-vibes.woff2);font-display:swap}
+@font-face{font-family:Book;src:url(cormorant-garamond.woff2);font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#021b47;color:#fff4da;text-align:center;font:22px Book,Georgia,serif}
+.sky,#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.sky{background:url(night.webp) center/100% 100% no-repeat}
+#snow i{position:absolute;top:-8px;border-radius:50%;background:white;animation:drift linear infinite}
+@keyframes drift{from{transform:translate(-15px,0)}to{transform:translate(38px,105vh)}}
+#snow.still i{animation-play-state:paused}
+main{position:relative;display:grid;place-items:center;min-height:61vh;min-height:61svh;padding:32px 16px 15px}
+form,section{width:100%;min-width:0}
+.kicker{white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:16px;color:#ffce7c;font:600 13px Georgia,serif;letter-spacing:.28em;text-transform:uppercase}
+.kicker:before,.kicker:after{content:"";width:min(20vw,86px);height:20px;background:url(star.svg) right center/19px no-repeat,linear-gradient(90deg,transparent,#ffce7c) left center/min(13vw,60px) 1px no-repeat}
+.kicker:after{transform:rotate(180deg)}
+h1,h2{font:400 clamp(54px,min(9vw,12vh),134px)/1.15 Script,serif;margin:12px auto 0;text-shadow:0 3px 18px #001534}
+h2{font-size:clamp(48px,min(7vw,9vh),98px);overflow-wrap:anywhere;outline:none;max-width:85vw}
+p{margin:4px auto 0;max-width:24em;line-height:1.24;font-size:clamp(21px,min(2.2vw,3.4vh),32px);text-wrap:balance;text-shadow:0 1px 6px #001338}
+.ticket{margin:clamp(22px,4vh,44px) auto 0;display:flex;justify-content:center;gap:10px}
+input,button{font:inherit;min-height:50px;touch-action:manipulation}
+input{background:#001538aa;color:white;border:1px solid #ebd5a399;border-radius:8px;padding:0 16px;width:295px;font:16px Georgia,serif}
+input::placeholder{color:#e6ebfa;opacity:.86}
+button{cursor:pointer;border:0;color:inherit;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid #ffdd83;outline-offset:5px}
+.red{border-radius:8px;background:#b52d22;box-shadow:inset 0 0 0 3px #ae261d,inset 0 0 0 4px #f3bf72,0 5px 18px #0003;font:18px Georgia,serif;padding:0 26px}
+.red span{margin-left:9px}
+.red:hover{background:#cf3925}
+#stars{display:flex;justify-content:center;gap:clamp(18px,5vw,86px);margin:24px auto 6px}
+#stars button{width:clamp(68px,10vh,104px);aspect-ratio:1;background:url(star.svg) center/76% no-repeat;filter:drop-shadow(0 0 12px #ffbe54);transition:transform .4s}
+#stars button:nth-child(2){translate:0 -14px}
+#stars button:enabled:hover{transform:scale(1.18)}
+#stars button:disabled{cursor:default;opacity:.48;transform:scale(.64)}
+#finish,#again{margin-top:24px}
+#again{color:#ffdf99;border-bottom:1px solid #ffdf9999}
+#pause{position:fixed;right:15px;bottom:14px;width:44px;min-height:44px;border:1px solid #fff6;border-radius:50%;background:#031836bd;font:16px Georgia}
+.reveal{animation:rise .65s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media(max-aspect-ratio: 11/10){
+.sky{background:radial-gradient(ellipse at 50% 45%,#052659,#00163c)}
+.sky:before,.sky:after{content:"";position:absolute;inset:0;background:url(night.webp) top/100% auto no-repeat;mask-image:linear-gradient(black 5vw,transparent 26vw)}
+.sky:after{background-position:56% bottom;background-size:auto 71%;mask-image:linear-gradient(transparent 47%,black 64%)}
+main{min-height:68vh;min-height:68svh;padding:10vh 18px 2vh}
+h1{font-size:min(17vw,9vh);max-width:6em;line-height:1.02}
+h2{font-size:min(13vw,7vh)}
+p{margin-top:14px;font-size:clamp(20px,5.6vw,29px)}
+.ticket{flex-direction:column;align-items:center;margin-top:24px;gap:14px}
+input{max-width:100%;text-align:center}
+#stars{gap:6vw}
+}
+@media(max-height:640px){
+main{padding:24px 14px;min-height:70vh}
+h1,h2{font-size:48px;max-width:none}
+.ticket,#stars,#again,#finish{margin-top:16px}
+body:before{content:"";position:fixed;inset:0;background:#00133466;z-index:1;pointer-events:none}
+main,#pause{z-index:2}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#snow,#pause{display:none!important}}
+
